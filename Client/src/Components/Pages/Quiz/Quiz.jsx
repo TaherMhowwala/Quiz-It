@@ -70,7 +70,16 @@ function Quiz() {
   const transitionTimeoutRef = useRef(null);
   const isFinishingRef = useRef(false);
 
-  const isLocalTestTopic = Boolean(getLocalQuestionsForTopic(config.topic));
+  const localQuestionsForTopic = getLocalQuestionsForTopic(config.topic);
+  const requestedQuestionCount = safeInteger(
+    config.numQuestions,
+    DEFAULT_QUESTION_COUNT,
+    MIN_QUESTION_COUNT,
+    MAX_QUESTION_COUNT
+  );
+  const isUsingLocalQuestions = Boolean(
+    localQuestionsForTopic && requestedQuestionCount <= localQuestionsForTopic.length
+  );
   const progress = questions.length > 0
     ? ((currentQuestionIndex + 1) / questions.length) * 100
     : 0;
@@ -125,21 +134,32 @@ function Quiz() {
   };
 
   const handleCompletion = async () => {
-    const localQuestionSet = getLocalQuestionsForTopic(config.topic);
-    if (localQuestionSet) {
-      setQuestions(localQuestionSet);
-      localStorage.setItem("quizQuestions", JSON.stringify(localQuestionSet));
-      return localQuestionSet;
-    }
-
     if (!config.topic.trim()) {
       throw new Error("Please enter a topic before starting the quiz.");
+    }
+
+    const questionCount = safeInteger(
+      config.numQuestions,
+      DEFAULT_QUESTION_COUNT,
+      MIN_QUESTION_COUNT,
+      MAX_QUESTION_COUNT
+    );
+    const localQuestionSet = getLocalQuestionsForTopic(config.topic);
+
+    // Use saved questions when the local bank can satisfy the requested count.
+    // Requests above the local bank size are generated through the Gemini backend.
+    if (localQuestionSet && questionCount <= localQuestionSet.length) {
+      await new Promise((resolve) => setTimeout(resolve, 3000));
+      const selectedLocalQuestions = localQuestionSet.slice(0, questionCount);
+      setQuestions(selectedLocalQuestions);
+      localStorage.setItem("quizQuestions", JSON.stringify(selectedLocalQuestions));
+      return selectedLocalQuestions;
     }
 
     const requestBody = {
       topic: config.topic.trim(),
       difficulty: config.difficulty,
-      numQuestions: safeInteger(config.numQuestions, DEFAULT_QUESTION_COUNT, MIN_QUESTION_COUNT, MAX_QUESTION_COUNT),
+      numQuestions: questionCount,
     };
 
     let response;
@@ -381,13 +401,12 @@ function Quiz() {
             Number of Questions:
             <input
               type="number"
-              min={isLocalTestTopic ? 5 : MIN_QUESTION_COUNT}
-              max={isLocalTestTopic ? 5 : MAX_QUESTION_COUNT}
+              min={MIN_QUESTION_COUNT}
+              max={MAX_QUESTION_COUNT}
               step="1"
               required
-              value={isLocalTestTopic ? 5 : config.numQuestions}
+              value={config.numQuestions}
               onChange={handleNumQuestionsChange}
-              disabled={isLocalTestTopic}
               className="quiz-input dark:bg-black/50 dark:text-white"
             />
           </label>
@@ -426,15 +445,15 @@ function Quiz() {
             {isLoading ? (
               <div className="quiz-spinner-container">
                 <div className="quiz-spinner" />
-                {isLocalTestTopic ? "Loading Saved Questions..." : "Generating Questions..."}
+                {isUsingLocalQuestions ? "Loading Saved Questions..." : "Generating Questions..."}
               </div>
             ) : "Start Quiz"}
           </button>
 
           {isLoading && (
             <div className="quiz-generating-message">
-              {isLocalTestTopic
-                ? "Loading your saved test questions..."
+              {isUsingLocalQuestions
+                ? "Preparing your saved questions..."
                 : "Generating your quiz. Temporary Gemini capacity issues are handled automatically..."}
             </div>
           )}
