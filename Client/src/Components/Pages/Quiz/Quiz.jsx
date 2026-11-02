@@ -120,13 +120,9 @@ function Quiz() {
   };
 
   const handleTimerDurationChange = (event) => {
-  const value = event.target.value;
-
-  setConfig((previous) => ({
-    ...previous,
-    timerDuration: value,
-  }));
-};
+    // Keep the raw value while the user edits so the field can be cleared completely.
+    setConfig((previous) => ({ ...previous, timerDuration: event.target.value }));
+  };
 
   const handleCompletion = async () => {
     const localQuestionSet = getLocalQuestionsForTopic(config.topic);
@@ -173,19 +169,20 @@ function Quiz() {
       setError("Please enter a topic before starting the quiz.");
       return;
     }
-  const timerDurationValue = Number(config.timerDuration);
 
-  if (
-  config.timerDuration === "" ||
-  !Number.isInteger(timerDurationValue) ||
-  timerDurationValue < MIN_TIMER_DURATION ||
-  timerDurationValue > MAX_TIMER_DURATION
-) {
-  setError(
-    `Timer duration must be a whole number between ${MIN_TIMER_DURATION} and ${MAX_TIMER_DURATION}.`
-  );
-  return;
-}
+    const timerDurationValue = Number(config.timerDuration);
+    if (
+      config.timerDuration === "" ||
+      !Number.isInteger(timerDurationValue) ||
+      timerDurationValue < MIN_TIMER_DURATION ||
+      timerDurationValue > MAX_TIMER_DURATION
+    ) {
+      setError(
+        `Timer duration must be a whole number between ${MIN_TIMER_DURATION} and ${MAX_TIMER_DURATION}.`
+      );
+      return;
+    }
+
     setError(null);
     setIsLoading(true);
     localStorage.removeItem("quizQuestions");
@@ -511,7 +508,7 @@ function Quiz() {
               </div>
               <div className="quiz-result-item">
                 <span className="quiz-result-label dark:text-white">Difficulty:</span>
-                <span className="quiz-result-value dark:text-white">{config.difficulty}</span>
+                <span className="quiz-result-value dark:text-white capitalize">{config.difficulty}</span>
               </div>
               <div className="quiz-result-item">
                 <span className="quiz-result-label dark:text-white">Time taken:</span>
@@ -519,24 +516,127 @@ function Quiz() {
               </div>
             </div>
 
+            <div className="quiz-review-summary" aria-label="Answer summary">
+              <span className="quiz-review-summary-item quiz-review-summary-correct">
+                <span aria-hidden="true">✓</span> {calculateScore()} Correct
+              </span>
+              <span className="quiz-review-summary-item quiz-review-summary-incorrect">
+                <span aria-hidden="true">✕</span> {questions.filter((question, index) =>
+                  Boolean(userAnswers[index]) && userAnswers[index] !== question.correctAnswer
+                ).length} Incorrect
+              </span>
+              <span className="quiz-review-summary-item quiz-review-summary-unanswered">
+                <span aria-hidden="true">–</span> {questions.filter((_question, index) => !userAnswers[index]).length} Unanswered
+              </span>
+            </div>
+
             {!localStorage.getItem("token") && (
               <div className="quiz-not-logged-in-message dark:bg-transparent">
-                You&apos;re not logged in. These results won&apos;t be saved to your profile.
+                You&apos;re not logged in. Your results and review are available here, but won&apos;t be saved to your profile.
               </div>
             )}
-
-            <button
-              onClick={() => {
-                setShowConfigModal(true);
-                setQuizFinished(false);
-                setError(null);
-                isFinishingRef.current = false;
-              }}
-              className="quiz-button quiz-new-button dark:bg-green-500 dark:hover:bg-green-600"
-            >
-              New Quiz
-            </button>
           </div>
+
+          <section className="quiz-review-section" aria-labelledby="quiz-review-title">
+            <div className="quiz-review-heading">
+              <div>
+                <h3 id="quiz-review-title">Review Your Answers</h3>
+                <p>See which answers were correct and learn from every question.</p>
+              </div>
+              <div className="quiz-review-legend" aria-label="Answer indicator legend">
+                <span><span className="quiz-review-legend-tick" aria-hidden="true">✓</span> Correct answer</span>
+                <span><span className="quiz-review-legend-cross" aria-hidden="true">✕</span> Your wrong answer</span>
+              </div>
+            </div>
+
+            <div className="quiz-review-questions">
+              {questions.map((question, questionIndex) => {
+                const userAnswer = userAnswers[questionIndex];
+                const isUnanswered = !userAnswer;
+                const isCorrect = userAnswer === question.correctAnswer;
+                const questionStatus = isUnanswered ? "unanswered" : isCorrect ? "correct" : "incorrect";
+
+                return (
+                  <article
+                    className={`quiz-review-question quiz-review-question-${questionStatus}`}
+                    key={`${question.id ?? "question"}-${questionIndex}`}
+                  >
+                    <div className="quiz-review-question-heading">
+                      <h4>Question {questionIndex + 1}</h4>
+                      <span className={`quiz-review-status quiz-review-status-${questionStatus}`}>
+                        {isUnanswered ? "Not answered" : isCorrect ? "Correct" : "Incorrect"}
+                      </span>
+                    </div>
+
+                    <p className="quiz-review-question-text">{question.text}</p>
+
+                    <div className="quiz-review-options">
+                      {question.options.map((option, optionIndex) => {
+                        const isUserAnswer = userAnswer === option;
+                        const isCorrectAnswer = question.correctAnswer === option;
+                        const optionState = isCorrectAnswer
+                          ? "correct"
+                          : isUserAnswer
+                            ? "wrong"
+                            : "neutral";
+
+                        return (
+                          <div
+                            className={`quiz-review-option quiz-review-option-${optionState}`}
+                            key={`${questionIndex}-${optionIndex}`}
+                          >
+                            <span className="quiz-review-option-label">
+                              {String.fromCharCode(65 + optionIndex)}.
+                            </span>
+                            <span className="quiz-review-option-text">{option}</span>
+                            {isCorrectAnswer && (
+                              <span className="quiz-review-option-indicator quiz-review-indicator-correct">
+                                <span aria-hidden="true">✓</span>
+                                {isUserAnswer ? "Your answer · Correct" : "Correct answer"}
+                              </span>
+                            )}
+                            {isUserAnswer && !isCorrectAnswer && (
+                              <span className="quiz-review-option-indicator quiz-review-indicator-wrong">
+                                <span aria-hidden="true">✕</span> Your answer
+                              </span>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    <div className={`quiz-review-feedback quiz-review-feedback-${questionStatus}`}>
+                      {isUnanswered ? (
+                        <>
+                          <strong>You didn&apos;t answer this question.</strong>
+                          <span> Correct answer: {question.correctAnswer}</span>
+                        </>
+                      ) : isCorrect ? (
+                        <strong>✓ Well done! You selected the correct answer.</strong>
+                      ) : (
+                        <>
+                          <strong>✕ Your answer was incorrect.</strong>
+                          <span> You selected: {userAnswer}. Correct answer: {question.correctAnswer}</span>
+                        </>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+
+          <button
+            onClick={() => {
+              setShowConfigModal(true);
+              setQuizFinished(false);
+              setError(null);
+              isFinishingRef.current = false;
+            }}
+            className="quiz-button quiz-new-button dark:bg-green-500 dark:hover:bg-green-600"
+          >
+            New Quiz
+          </button>
         </div>
       )}
     </div>
