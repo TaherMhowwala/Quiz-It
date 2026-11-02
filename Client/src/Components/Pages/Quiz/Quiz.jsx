@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import axios from "axios";
 import "./Quiz.css";
+import { getLocalQuestionsForTopic } from "../../../data/localQuestions";
 
 function Quiz() {
   const URL = import.meta.env.VITE_API_URL;
@@ -34,6 +35,7 @@ function Quiz() {
   const nextButtonRef = useRef(null);
 
   const progress = (currentQuestionIndex / questions.length) * 100;
+  const isLocalTestTopic = Boolean(getLocalQuestionsForTopic(config.topic));
 
   useEffect(() => {
     const savedTopic = localStorage.getItem("selectedTopic");
@@ -77,9 +79,23 @@ function Quiz() {
     setIsLoading(true);
 
     try {
+      // These test topics use the local question bank and never call Gemini.
+      const localQuestionSet = getLocalQuestionsForTopic(config.topic);
+      if (localQuestionSet) {
+        // Always use the complete five-question set for these test topics.
+        const localQuestions = localQuestionSet;
+
+        setQuestions(localQuestions);
+        localStorage.setItem("quizQuestions", JSON.stringify(localQuestions));
+        setIsLoading(false);
+        return localQuestions;
+      }
+
+      // All other topics continue to use the existing Gemini integration.
       if (!apiKey) throw new Error("API Key is missing");
 
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${apiKey}`;      const response = await fetch(url, {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${apiKey}`;
+      const response = await fetch(url, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -106,7 +122,7 @@ function Quiz() {
         }),
       });
 
-      if (!response.ok){
+      if (!response.ok) {
         const errorDetails = await response.text();
         console.error("Gemini API error details:", errorDetails);
         throw new Error(`HTTP error! status: ${response.status}`);
@@ -388,6 +404,7 @@ function Quiz() {
                 placeholder="Enter a topic for your quiz"
               />
             </label>
+            
             <label className="quiz-label dark:text-white">
               Difficulty:
               <select
@@ -405,8 +422,9 @@ function Quiz() {
               Number of Questions:
               <input
                 type="number"
-                value={config.numQuestions}
+                value={isLocalTestTopic ? 5 : config.numQuestions}
                 onChange={handleNumQuestionsChange}
+                disabled={isLocalTestTopic}
                 className="quiz-input dark:bg-black/50 dark:text-white"
               />
             </label>
@@ -441,7 +459,7 @@ function Quiz() {
               {isLoading ? (
                 <div className="quiz-spinner-container">
                   <div className="quiz-spinner"></div>
-                  Generating Questions...
+                  {isLocalTestTopic ? "Loading Saved Questions..." : "Generating Questions..."}
                 </div>
               ) : (
                 "Start Quiz"
@@ -450,7 +468,9 @@ function Quiz() {
 
             {isLoading && (
               <div className="quiz-generating-message">
-                Please wait while we generate your quiz questions...
+                {isLocalTestTopic
+                  ? "Loading your saved test questions..."
+                  : "Please wait while we generate your quiz questions..."}
               </div>
             )}
           </div>
