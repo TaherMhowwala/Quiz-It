@@ -42,7 +42,7 @@ With real-time feedback and deep analysis, Quiz It ensures learning is both fun 
 ## 📦 Clone the Repository
 
 ```bash
-git clone <YOUR_NEW_GITHUB_REPOSITORY_URL>
+git clone https://github.com/TaherMhowwala/Quiz-It.git
 cd QuizIt-Ai-Quiz-Generator
 ```
 **Setup**
@@ -99,7 +99,3 @@ Contributions are always welcomed!
 4. Push to the branch: git push origin feature/FeatureName  
 5. Open a pull request
 
-
-### Branding and support contact
-
-The application brand is **Quiz It**. Set `VITE_SUPPORT_EMAIL` in `Client/.env` to an email address you control; the Help page and footer will show that address. If it is unset, the app displays a support-contact notice instead of a stale address. Do not commit `.env` files or secrets.
