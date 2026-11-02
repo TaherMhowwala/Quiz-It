@@ -1,4 +1,5 @@
 // Website created and maintained by Taher Mhowwala and Luvai Amjherawala, 2026
+import ScrollToTop from "./Components/ScrollToTop";
 import React, { useEffect, useState } from "react";
 import {
   BrowserRouter as Router,
@@ -35,6 +36,7 @@ const App = () => {
 
   return (
     <>
+     <ScrollToTop />
     <Routes>
       <Route element={<MainLayout  darkMode={darkMode} setDarkMode={setDarkMode} />}>
         <Route path="/" element={<Home />} />
