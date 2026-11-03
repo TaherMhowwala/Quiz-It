@@ -1,0 +1,1206 @@
+.howto-page {
+  --howto-ink: #172033;
+  --howto-muted: #64748b;
+  --howto-blue: #2563eb;
+  --howto-indigo: #4f46e5;
+  --howto-border: #e5eaf3;
+  --howto-card: rgba(255, 255, 255, 0.88);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-top: 82px;
+  color: var(--howto-ink);
+  background:
+    radial-gradient(circle at 9% 13%, rgba(96, 165, 250, 0.15), transparent 25rem),
+    radial-gradient(circle at 93% 23%, rgba(129, 140, 248, 0.13), transparent 24rem),
+    #f8faff;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+html.dark .howto-page {
+  --howto-ink: #f3f6ff;
+  --howto-muted: #a4afc2;
+  --howto-blue: #60a5fa;
+  --howto-indigo: #818cf8;
+  --howto-border: rgba(148, 163, 184, 0.19);
+  --howto-card: rgba(15, 23, 42, 0.78);
+  background:
+    radial-gradient(circle at 9% 13%, rgba(37, 99, 235, 0.17), transparent 25rem),
+    radial-gradient(circle at 93% 23%, rgba(79, 70, 229, 0.16), transparent 24rem),
+    #050914;
+}
+
+.howto-container {
+  width: min(1160px, calc(100% - 48px));
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.howto-ambient {
+  position: absolute;
+  z-index: -1;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.howto-ambient-one {
+  top: 100px;
+  left: -230px;
+  background: #93c5fd;
+}
+
+.howto-ambient-two {
+  top: 540px;
+  right: -250px;
+  background: #a5b4fc;
+}
+
+.howto-hero {
+  padding: 76px 0 92px;
+}
+
+.howto-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(380px, 0.92fr);
+  align-items: center;
+  gap: 76px;
+}
+
+.howto-eyebrow,
+.howto-section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #3b65d9;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+html.dark .howto-eyebrow,
+html.dark .howto-section-kicker {
+  color: #93b4ff;
+}
+
+.howto-eyebrow {
+  padding: 9px 13px;
+  border: 1px solid rgba(59, 101, 217, 0.17);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.68);
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.06);
+}
+
+html.dark .howto-eyebrow {
+  background: rgba(30, 41, 59, 0.6);
+  border-color: rgba(129, 160, 255, 0.2);
+}
+
+.howto-hero-copy h1 {
+  max-width: 650px;
+  margin: 23px 0 20px;
+  color: var(--howto-ink);
+  font-size: clamp(2.65rem, 5.2vw, 4.65rem);
+  font-weight: 850;
+  line-height: 1.06;
+  letter-spacing: -0.055em;
+}
+
+.howto-hero-copy h1 span {
+  color: transparent;
+  background: linear-gradient(105deg, #2563eb 10%, #4f46e5 58%, #7c3aed 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+.howto-hero-description {
+  max-width: 570px;
+  margin: 0;
+  color: var(--howto-muted);
+  font-size: 1.08rem;
+  line-height: 1.8;
+}
+
+.howto-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 30px;
+}
+
+.howto-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 20px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font-size: 0.93rem;
+  font-weight: 750;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.howto-button:hover {
+  transform: translateY(-2px);
+}
+
+.howto-button:focus-visible {
+  outline: 3px solid rgba(96, 165, 250, 0.55);
+  outline-offset: 3px;
+}
+
+.howto-button-primary {
+  color: #fff;
+  background: linear-gradient(110deg, #2563eb, #4f46e5);
+  box-shadow: 0 12px 24px rgba(59, 91, 219, 0.22);
+}
+
+.howto-button-primary:hover {
+  box-shadow: 0 16px 30px rgba(59, 91, 219, 0.3);
+}
+
+.howto-button-secondary {
+  color: var(--howto-ink);
+  border-color: var(--howto-border);
+  background: var(--howto-card);
+}
+
+.howto-button-secondary:hover {
+  border-color: rgba(79, 70, 229, 0.4);
+}
+
+.howto-hero-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 21px;
+  color: var(--howto-muted);
+  font-size: 0.84rem;
+}
+
+.howto-hero-note svg {
+  flex: 0 0 auto;
+  color: #16a36a;
+}
+
+.howto-preview-wrap {
+  position: relative;
+  max-width: 490px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.howto-preview-glow {
+  position: absolute;
+  inset: 7% -4% -5% 7%;
+  border-radius: 34px;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.38), rgba(99, 102, 241, 0.26));
+  filter: blur(30px);
+}
+
+.howto-preview-card {
+  position: relative;
+  padding: 27px;
+  overflow: hidden;
+  border: 1px solid rgba(209, 220, 241, 0.9);
+  border-radius: 26px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(244, 247, 255, 0.96));
+  box-shadow: 0 25px 70px rgba(38, 62, 121, 0.16);
+}
+
+html.dark .howto-preview-card {
+  border-color: rgba(148, 163, 184, 0.2);
+  background: linear-gradient(145deg, rgba(22, 32, 53, 0.98), rgba(12, 20, 38, 0.98));
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.38);
+}
+
+.howto-preview-topline,
+.howto-preview-brand,
+.howto-preview-settings,
+.howto-preview-timer,
+.howto-preview-progress-copy,
+.howto-analytics-topline,
+.howto-analytics-caption {
+  display: flex;
+  align-items: center;
+}
+
+.howto-preview-topline {
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.howto-preview-brand {
+  gap: 9px;
+  color: #172033;
+  font-size: 0.98rem;
+  font-weight: 850;
+}
+
+html.dark .howto-preview-brand {
+  color: #f8fafc;
+}
+
+.howto-preview-brand-icon {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 10px;
+  color: #fff;
+  background: linear-gradient(140deg, #3b82f6, #5b4ee5);
+}
+
+.howto-preview-badge {
+  padding: 6px 9px;
+  border-radius: 999px;
+  color: #5269a8;
+  background: #e9efff;
+  font-size: 0.61rem;
+  font-weight: 850;
+  letter-spacing: 0.11em;
+}
+
+html.dark .howto-preview-badge {
+  color: #bdcaff;
+  background: rgba(79, 70, 229, 0.2);
+}
+
+.howto-preview-heading {
+  margin: 30px 0 22px;
+}
+
+.howto-preview-heading > span,
+.howto-preview-label,
+.howto-preview-progress-copy span {
+  display: block;
+  color: #8995aa;
+  font-size: 0.63rem;
+  font-weight: 850;
+  letter-spacing: 0.13em;
+}
+
+.howto-preview-heading h2 {
+  margin: 7px 0 0;
+  color: #1c2943;
+  font-size: 1.65rem;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+html.dark .howto-preview-heading h2,
+html.dark .howto-preview-topic strong,
+html.dark .howto-preview-settings strong,
+html.dark .howto-preview-timer strong,
+html.dark .howto-preview-progress-copy strong {
+  color: #f1f5ff;
+}
+
+.howto-preview-topic {
+  padding: 15px 16px;
+  border: 1px solid #e6ebf5;
+  border-radius: 13px;
+  background: #fff;
+}
+
+html.dark .howto-preview-topic {
+  border-color: rgba(148, 163, 184, 0.16);
+  background: rgba(2, 6, 23, 0.3);
+}
+
+.howto-preview-topic strong {
+  display: block;
+  margin-top: 7px;
+  color: #26344e;
+  font-size: 0.9rem;
+}
+
+.howto-preview-settings {
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.howto-preview-settings > div {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 14px;
+  border: 1px solid #e6ebf5;
+  border-radius: 13px;
+  background: #fff;
+}
+
+html.dark .howto-preview-settings > div {
+  border-color: rgba(148, 163, 184, 0.16);
+  background: rgba(2, 6, 23, 0.3);
+}
+
+.howto-preview-settings strong {
+  display: inline-flex;
+  margin-top: 8px;
+  color: #334155;
+  font-size: 0.78rem;
+}
+
+.howto-preview-settings .howto-chip-blue {
+  color: #315fd4;
+}
+
+.howto-preview-timer {
+  gap: 12px;
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: 13px;
+  background: linear-gradient(110deg, #edf4ff, #f1efff);
+}
+
+html.dark .howto-preview-timer {
+  background: linear-gradient(110deg, rgba(37, 99, 235, 0.16), rgba(79, 70, 229, 0.17));
+}
+
+.howto-timer-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 11px;
+  color: #4267d5;
+  background: #fff;
+}
+
+html.dark .howto-timer-icon {
+  color: #a9bcff;
+  background: rgba(15, 23, 42, 0.8);
+}
+
+.howto-preview-timer > div:nth-child(2) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.howto-preview-timer strong {
+  color: #253453;
+  font-size: 0.8rem;
+}
+
+.howto-preview-timer span {
+  color: #74819a;
+  font-size: 0.72rem;
+}
+
+.howto-preview-zap {
+  color: #6b62dc;
+}
+
+.howto-preview-progress {
+  margin-top: 20px;
+}
+
+.howto-preview-progress-copy {
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.howto-preview-progress-copy strong {
+  color: #34425b;
+  font-size: 0.76rem;
+}
+
+.howto-progress-track {
+  height: 7px;
+  margin-top: 10px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #e3e9f4;
+}
+
+html.dark .howto-progress-track {
+  background: rgba(148, 163, 184, 0.2);
+}
+
+.howto-progress-track span {
+  display: block;
+  width: 30%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #3b82f6, #6860e8);
+}
+
+.howto-floating-tag {
+  position: absolute;
+  right: -23px;
+  bottom: 25px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 15px 11px 11px;
+  border: 1px solid rgba(220, 231, 248, 0.9);
+  border-radius: 13px;
+  color: #34415a;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 12px 28px rgba(42, 61, 104, 0.15);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+html.dark .howto-floating-tag {
+  color: #e7edff;
+  border-color: rgba(148, 163, 184, 0.2);
+  background: #17233a;
+}
+
+.howto-floating-tag > span {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  place-items: center;
+  border-radius: 9px;
+  color: #0b9b67;
+  background: #e4f8ef;
+}
+
+.howto-steps-section {
+  padding: 86px 0 91px;
+  border-top: 1px solid rgba(215, 225, 241, 0.65);
+  background: rgba(255, 255, 255, 0.53);
+}
+
+html.dark .howto-steps-section {
+  border-color: rgba(148, 163, 184, 0.1);
+  background: rgba(12, 20, 36, 0.45);
+}
+
+.howto-section-heading {
+  max-width: 720px;
+  margin: 0 auto 42px;
+  text-align: center;
+}
+
+.howto-section-heading h2,
+.howto-faq-inner h2 {
+  margin: 12px 0 12px;
+  color: var(--howto-ink);
+  font-size: clamp(1.85rem, 3.5vw, 2.7rem);
+  font-weight: 850;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+
+.howto-section-heading p {
+  margin: 0;
+  color: var(--howto-muted);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.howto-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 19px;
+}
+
+.howto-step-card {
+  position: relative;
+  min-height: 255px;
+  padding: 25px 26px 22px;
+  border: 1px solid var(--howto-border);
+  border-radius: 19px;
+  background: var(--howto-card);
+  box-shadow: 0 12px 35px rgba(39, 59, 99, 0.055);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.howto-step-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(99, 123, 230, 0.42);
+  box-shadow: 0 18px 38px rgba(39, 59, 99, 0.1);
+}
+
+html.dark .howto-step-card {
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+}
+
+.howto-step-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 19px;
+}
+
+.howto-step-number {
+  color: #9aa7be;
+  font-size: 0.76rem;
+  font-weight: 850;
+  letter-spacing: 0.14em;
+}
+
+.howto-step-icon {
+  display: grid;
+  width: 45px;
+  height: 45px;
+  place-items: center;
+  border: 1px solid rgba(93, 123, 225, 0.16);
+  border-radius: 14px;
+  color: #416be0;
+  background: linear-gradient(145deg, #edf4ff, #f0efff);
+}
+
+html.dark .howto-step-icon {
+  color: #a9bcff;
+  border-color: rgba(129, 140, 248, 0.2);
+  background: linear-gradient(145deg, rgba(37, 99, 235, 0.17), rgba(79, 70, 229, 0.19));
+}
+
+.howto-step-card h3,
+.howto-completion-card h3 {
+  margin: 0 0 10px;
+  color: var(--howto-ink);
+  font-size: 1.14rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.howto-step-card > p,
+.howto-completion-card > p {
+  margin: 0;
+  color: var(--howto-muted);
+  font-size: 0.91rem;
+  line-height: 1.7;
+}
+
+.howto-step-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 17px;
+  padding-top: 14px;
+  border-top: 1px solid var(--howto-border);
+  color: #5770c1;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+html.dark .howto-step-tip {
+  color: #a5b7f8;
+}
+
+.howto-step-tip svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+}
+
+.howto-timer-panel {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 22px;
+  padding: 22px 25px;
+  border: 1px solid rgba(107, 130, 223, 0.18);
+  border-radius: 18px;
+  background: linear-gradient(105deg, rgba(235, 243, 255, 0.9), rgba(242, 240, 255, 0.9));
+}
+
+html.dark .howto-timer-panel {
+  border-color: rgba(129, 140, 248, 0.18);
+  background: linear-gradient(105deg, rgba(29, 55, 103, 0.36), rgba(54, 43, 106, 0.32));
+}
+
+.howto-timer-panel-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 15px;
+  color: #4968d7;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+html.dark .howto-timer-panel-icon {
+  color: #b7c7ff;
+  background: rgba(15, 23, 42, 0.62);
+}
+
+.howto-timer-panel-copy {
+  flex: 1;
+}
+
+.howto-timer-panel-copy h3 {
+  margin: 0 0 5px;
+  color: var(--howto-ink);
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.howto-timer-panel-copy p {
+  margin: 0;
+  color: var(--howto-muted);
+  font-size: 0.86rem;
+  line-height: 1.65;
+}
+
+.howto-timer-panel-copy strong {
+  color: var(--howto-ink);
+}
+
+.howto-timer-options {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.howto-timer-options span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #5269bd;
+  font-size: 0.78rem;
+  font-weight: 750;
+}
+
+html.dark .howto-timer-options span {
+  color: #b6c4ff;
+}
+
+.howto-complete-section {
+  padding: 90px 0 88px;
+  color: #eef3ff;
+  background:
+    radial-gradient(circle at 95% 10%, rgba(96, 111, 255, 0.25), transparent 25rem),
+    linear-gradient(128deg, #101d3c 0%, #172a55 48%, #24245d 100%);
+}
+
+html.dark .howto-complete-section {
+  background:
+    radial-gradient(circle at 95% 10%, rgba(96, 111, 255, 0.18), transparent 25rem),
+    linear-gradient(128deg, #0a1328 0%, #111d3b 48%, #17163e 100%);
+}
+
+.howto-section-heading-light h2 {
+  color: #fff;
+}
+
+.howto-section-heading-light p {
+  color: #b7c6e4;
+}
+
+.howto-section-heading-light .howto-section-kicker {
+  color: #aebeff;
+}
+
+.howto-completion-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.howto-completion-card {
+  position: relative;
+  min-height: 235px;
+  padding: 23px 20px 22px;
+  overflow: hidden;
+  border: 1px solid rgba(198, 211, 255, 0.16);
+  border-radius: 17px;
+  background: rgba(255, 255, 255, 0.075);
+  backdrop-filter: blur(10px);
+}
+
+.howto-completion-icon {
+  display: grid;
+  width: 43px;
+  height: 43px;
+  margin-bottom: 19px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 13px;
+  color: #c6d5ff;
+  background: rgba(120, 147, 255, 0.17);
+}
+
+.howto-completion-index {
+  position: absolute;
+  top: 20px;
+  right: 19px;
+  color: rgba(207, 219, 255, 0.38);
+  font-size: 0.76rem;
+  font-weight: 850;
+  letter-spacing: 0.12em;
+}
+
+.howto-completion-card h3 {
+  color: #fff;
+  font-size: 0.99rem;
+}
+
+.howto-completion-card > p {
+  color: #b9c7e3;
+  font-size: 0.84rem;
+}
+
+.howto-result-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  align-items: center;
+  gap: 35px;
+  margin-top: 22px;
+  padding: 28px 32px;
+  border: 1px solid rgba(198, 211, 255, 0.18);
+  border-radius: 19px;
+  background: rgba(5, 13, 34, 0.27);
+}
+
+.howto-result-strip-kicker {
+  color: #9fb5ff;
+  font-size: 0.67rem;
+  font-weight: 850;
+  letter-spacing: 0.15em;
+}
+
+.howto-result-strip-copy h3 {
+  margin: 9px 0 9px;
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.howto-result-strip-copy p {
+  max-width: 700px;
+  margin: 0;
+  color: #bac7e2;
+  font-size: 0.88rem;
+  line-height: 1.75;
+}
+
+.howto-analytics-visual {
+  padding: 15px 16px 13px;
+  border: 1px solid rgba(220, 229, 255, 0.16);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.075);
+}
+
+.howto-analytics-topline {
+  gap: 5px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(220, 229, 255, 0.12);
+}
+
+.howto-analytics-topline span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #9fb4ff;
+}
+
+.howto-analytics-stats {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.howto-analytics-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.howto-analytics-stats span {
+  color: #9fb0d1;
+  font-size: 0.53rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.howto-analytics-stats strong {
+  color: #fff;
+  font-size: 1.3rem;
+}
+
+.howto-bars {
+  display: flex;
+  align-items: end;
+  gap: 8px;
+  height: 56px;
+  margin-top: 13px;
+  padding: 0 4px;
+  border-bottom: 1px solid rgba(220, 229, 255, 0.13);
+}
+
+.howto-bars i {
+  flex: 1;
+  height: 38%;
+  border-radius: 5px 5px 0 0;
+  background: linear-gradient(180deg, #8ca8ff, #596ee5);
+}
+
+.howto-bars i:nth-child(2) { height: 62%; }
+.howto-bars i:nth-child(3) { height: 48%; }
+.howto-bars i:nth-child(4) { height: 79%; }
+.howto-bars i:nth-child(5) { height: 67%; }
+.howto-bars i:nth-child(6) { height: 90%; }
+.howto-bars i:nth-child(7) { height: 100%; }
+
+.howto-analytics-caption {
+  gap: 6px;
+  margin-top: 10px;
+  color: #b8c8ff;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.howto-account-section {
+  padding: 63px 0;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+html.dark .howto-account-section {
+  background: rgba(13, 21, 38, 0.55);
+}
+
+.howto-account-grid {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  padding: 26px 29px;
+  border: 1px solid var(--howto-border);
+  border-radius: 19px;
+  background: var(--howto-card);
+  box-shadow: 0 12px 35px rgba(39, 59, 99, 0.055);
+}
+
+.howto-account-icon {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  border-radius: 16px;
+  color: #4168d9;
+  background: #edf2ff;
+}
+
+html.dark .howto-account-icon {
+  color: #b5c5ff;
+  background: rgba(79, 70, 229, 0.18);
+}
+
+.howto-account-grid h2 {
+  margin: 0 0 6px;
+  color: var(--howto-ink);
+  font-size: 1.18rem;
+  font-weight: 820;
+}
+
+.howto-account-grid p {
+  max-width: 740px;
+  margin: 0;
+  color: var(--howto-muted);
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+.howto-faq-section {
+  padding: 78px 0 84px;
+  border-top: 1px solid var(--howto-border);
+}
+
+.howto-faq-inner {
+  display: grid;
+  grid-template-columns: 0.75fr 1.25fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.howto-faq-inner h2 {
+  margin-top: 12px;
+}
+
+.howto-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.howto-faq-list details {
+  padding: 16px 19px;
+  border: 1px solid var(--howto-border);
+  border-radius: 13px;
+  background: var(--howto-card);
+}
+
+.howto-faq-list summary {
+  position: relative;
+  padding-right: 20px;
+  color: var(--howto-ink);
+  font-size: 0.92rem;
+  font-weight: 780;
+  cursor: pointer;
+  list-style: none;
+}
+
+.howto-faq-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.howto-faq-list summary::after {
+  content: "+";
+  position: absolute;
+  top: -2px;
+  right: 0;
+  color: #5874dc;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.howto-faq-list details[open] summary::after {
+  content: "−";
+}
+
+.howto-faq-list details p {
+  margin: 11px 0 0;
+  color: var(--howto-muted);
+  font-size: 0.86rem;
+  line-height: 1.7;
+}
+
+.howto-bottom-cta {
+  padding: 32px 0;
+  background: linear-gradient(110deg, #2563eb, #4f46e5 75%, #6251d7);
+}
+
+.howto-bottom-cta-inner {
+  display: flex;
+  align-items: center;
+  gap: 19px;
+}
+
+.howto-bottom-cta-icon {
+  display: grid;
+  width: 50px;
+  height: 50px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 15px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.howto-bottom-cta-inner > div:nth-child(2) {
+  flex: 1;
+}
+
+.howto-bottom-cta h2 {
+  margin: 0 0 5px;
+  color: #fff;
+  font-size: 1.16rem;
+  font-weight: 820;
+}
+
+.howto-bottom-cta p {
+  margin: 0;
+  color: rgba(240, 245, 255, 0.85);
+  font-size: 0.87rem;
+}
+
+.howto-button-white {
+  color: #3448a4;
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(18, 32, 86, 0.18);
+}
+
+.howto-button-white:hover {
+  background: #eef2ff;
+}
+
+@media (max-width: 1000px) {
+  .howto-hero-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 0.9fr);
+    gap: 38px;
+  }
+
+  .howto-completion-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .howto-container {
+    width: min(100% - 34px, 620px);
+  }
+
+  .howto-page {
+    padding-top: 75px;
+  }
+
+  .howto-hero {
+    padding: 54px 0 68px;
+  }
+
+  .howto-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 42px;
+  }
+
+  .howto-hero-copy h1 {
+    font-size: clamp(2.55rem, 11vw, 3.7rem);
+  }
+
+  .howto-hero-description {
+    font-size: 1rem;
+  }
+
+  .howto-preview-wrap {
+    max-width: 510px;
+  }
+
+  .howto-floating-tag {
+    right: -5px;
+  }
+
+  .howto-steps-section,
+  .howto-complete-section {
+    padding: 67px 0;
+  }
+
+  .howto-steps-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .howto-step-card {
+    min-height: 0;
+  }
+
+  .howto-timer-panel {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .howto-timer-panel-copy {
+    min-width: calc(100% - 70px);
+  }
+
+  .howto-timer-options {
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding-left: 66px;
+  }
+
+  .howto-completion-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .howto-result-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .howto-analytics-visual {
+    max-width: 360px;
+    width: 100%;
+  }
+
+  .howto-account-grid {
+    grid-template-columns: 52px minmax(0, 1fr);
+  }
+
+  .howto-account-grid .howto-button {
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin-left: 72px;
+  }
+
+  .howto-faq-inner {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .howto-bottom-cta-inner {
+    flex-wrap: wrap;
+  }
+
+  .howto-bottom-cta-inner .howto-button {
+    margin-left: 69px;
+  }
+}
+
+@media (max-width: 460px) {
+  .howto-container {
+    width: calc(100% - 28px);
+  }
+
+  .howto-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .howto-hero-actions .howto-button {
+    width: 100%;
+  }
+
+  .howto-preview-card {
+    padding: 20px;
+  }
+
+  .howto-preview-heading h2 {
+    font-size: 1.4rem;
+  }
+
+  .howto-preview-settings {
+    gap: 8px;
+  }
+
+  .howto-preview-settings > div {
+    padding: 11px 10px;
+  }
+
+  .howto-preview-settings strong {
+    font-size: 0.7rem;
+  }
+
+  .howto-completion-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .howto-completion-card {
+    min-height: 0;
+  }
+
+  .howto-result-strip {
+    padding: 22px 19px;
+  }
+
+  .howto-account-grid {
+    grid-template-columns: 1fr;
+    padding: 23px 20px;
+  }
+
+  .howto-account-grid .howto-button {
+    grid-column: auto;
+    margin-left: 0;
+  }
+
+  .howto-bottom-cta-inner .howto-button {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .howto-page *,
+  .howto-page *::before,
+  .howto-page *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

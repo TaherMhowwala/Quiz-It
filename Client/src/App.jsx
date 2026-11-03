@@ -17,6 +17,7 @@ import Results from "./Components/Pages/Results/Results";
 import Account from "./Components/Pages/Account/Account";
 import About from "./Components/Pages/About";
 import Help from "./Components/Pages/Help";
+import HowToPlay from "./Components/Pages/HowToPlay";
 
 const App = () => {
   const [darkMode, setDarkMode] = useState(() => {
@@ -42,6 +43,7 @@ const App = () => {
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/help" element={<Help />} />
+        <Route path="/how-to-play" element={<HowToPlay />} />
         <Route path="/results" element={<Results />} />
         <Route path="/account" element={<Account />} />
       </Route>

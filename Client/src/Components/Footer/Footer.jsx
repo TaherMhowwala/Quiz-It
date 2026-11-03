@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 function Footer() {
   const supportEmail = (import.meta.env.VITE_SUPPORT_EMAIL || "").trim();
@@ -119,12 +119,12 @@ function Footer() {
                 </a>
               </p>
               <p>
-                <a
-                  href="#!"
+                <Link
+                  to="/how-to-play"
                   className="text-reset hover:text-blue-600 dark:hover:text-blue-400"
                 >
-                  How to Play
-                </a>
+                  QuizIt Guide
+                </Link>
               </p>
               <p>
                 <a
