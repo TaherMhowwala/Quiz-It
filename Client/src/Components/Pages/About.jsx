@@ -42,8 +42,8 @@ const workflowSteps = [
     icon: FaBrain,
     title: "Generate the questions",
     description:
-      "For general topics, Quiz It requests questions from the Gemini API. For Operating Systems and JavaScript, requests of up to five questions use the built-in local question bank; larger requests use Gemini.",
-    detail: "AI-generated quizzes and a local testing question bank.",
+      "Once you select a topic and configure your quiz, Quiz It sends your request to the backend, which communicates with the Gemini API to generate relevant multiple-choice questions dynamically. The generated questions are then delivered to the quiz interface..",
+    detail: "AI-powered question generation tailored to your selected topic.",
     color: "from-fuchsia-500 to-pink-500",
     iconBg: "bg-fuchsia-500",
   },

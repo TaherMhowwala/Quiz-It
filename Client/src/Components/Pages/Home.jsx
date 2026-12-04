@@ -88,9 +88,9 @@ function Home() {
     {
       icon: <FaBookOpen className="text-xl text-purple-600 dark:text-purple-400" />,
       iconBg: "bg-purple-100 dark:bg-purple-900/30",
-      title: "Built-In Practice Sets",
+      title: "Explore Any Topic",
       description:
-        "Selected topics include a small local question bank. For those topics, sessions of up to five questions can be practised without an AI request.",
+        "Enter a topic of your choice and let AI generate relevant quiz questions for you. Learn beyond predefined question banks with dynamically generated practice sessions tailored to your interests.",
     },
     {
       icon: <FaClock className="text-xl text-indigo-600 dark:text-indigo-400" />,
@@ -109,6 +109,7 @@ function Home() {
   ];
 
   return (
+   
     <div className="bg-white dark:bg-black text-gray-900 dark:text-white transition-colors duration-300">
       {/* Hero Section */}
       <section className="relative z-10 isolate overflow-hidden dark:bg-black w-full px-4 py-12 md:py-20 text-center">
@@ -318,6 +319,7 @@ function Home() {
         </div>
       </section>
     </div>
+    
   );
 }
 

@@ -1,4 +1,3 @@
-// Website created and maintained by Taher Mhowwala and Luvai Amjherawala, 2026
 import ScrollToTop from "./Components/ScrollToTop";
 import React, { useEffect, useState } from "react";
 import {
@@ -59,6 +58,7 @@ const App = () => {
   );
 };
 
+// yaha sab connectivity che jitna bhi web pages che!!
 const MainLayout = ({ darkMode, setDarkMode }) => (
   <>
     <Header darkMode={darkMode} setDarkMode={setDarkMode}/>

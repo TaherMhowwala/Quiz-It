@@ -56,12 +56,12 @@ function Help() {
         "At the moment, there's no direct way to report questions. However, we're working on adding a feedback option so users can flag issues easily in the future.",
     },
   ];
-  const yourEmail = (import.meta.env.VITE_SUPPORT_EMAIL || "").trim();
+  const myEmail = (import.meta.env.VITE_SUPPORT_EMAIL || "").trim();
   const defaultSubject = "Question about Quiz It";
 
   const handleContactClick = () => {
-    if (!yourEmail) return;
-    const mailtoLink = `mailto:${yourEmail}?subject=${encodeURIComponent(
+    if (!myEmail) return;
+    const mailtoLink = `mailto:${myEmail}?subject=${encodeURIComponent(
       defaultSubject
     )}`;
     window.location.href = mailtoLink;
@@ -109,15 +109,15 @@ function Help() {
           </div>
 
           <div className="space-y-4">
-            {yourEmail ? (
+            {myEmail ? (
               <>
                 <p className="text-gray-600 dark:text-gray-300">
                   Email us directly at:{" "}
                   <a
-                    href={`mailto:${yourEmail}`}
+                    href={`mailto:${myEmail}`}
                     className="text-blue-600 dark:text-blue-400 hover:underline"
                   >
-                    {yourEmail}
+                    {myEmail}
                   </a>
                 </p>
 
