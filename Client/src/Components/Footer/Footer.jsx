@@ -163,25 +163,17 @@ function Footer() {
         </div>
       </section>
       <div className="text-center px-10 py-4 sm:p-3 bg-gray-200 dark:bg-black/50">
-        <p className="mb-1">
-          Created and maintained by{" "}
-          <a
-            href="https://github.com/TaherMhowwala"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-blue-600 hover:text-blue-800 hover:underline dark:text-blue-400 dark:hover:text-blue-300"
-          >
-            Taher Mhowwala
-          </a>{" and "}
-          <a
-            href="https://github.com/luvamjwala"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-blue-600 hover:text-blue-800 hover:underline dark:text-blue-400 dark:hover:text-blue-300"
-          >
-            Luvai Amjherawala
-          </a>
-        </p>
+      <p className="mb-1">
+        Created and maintained by{" "}
+        <a
+          href="https://github.com/TaherMhowwala"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-blue-600 hover:text-blue-800 hover:underline dark:text-blue-400 dark:hover:text-blue-300"
+        >
+          Taher Mhowwala
+        </a>
+      </p>
         <span className="text-gray-600 dark:text-gray-400">
           © {new Date().getFullYear()} Quiz It
         </span>
